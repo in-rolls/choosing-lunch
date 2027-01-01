@@ -44,6 +44,12 @@ function meal(parent,profile){
   photo.setAttribute('role','img');
   photo.setAttribute('aria-label',profile.dish);
 }
+function kitchen(parent,profile){
+  const [menu,utensils]=profile.kitchen.split(' · ');
+  const line=el('div','',parent,'practice');
+  el('b',menu,line);
+  if(utensils)el('span',utensils,line);
+}
 function render(index){
   if(index===steps.length)return finish(true);
   reset();
@@ -55,7 +61,7 @@ function render(index){
   if(id==='intro'){
     el('h1','Imagine you’re buying lunch for yourself.');
     el('p','You’ll see six pairs of restaurants. The dish changes each time. Both places offer the same portion. Stars show customer ratings out of five.');
-    el('p','The separate food hygiene score comes from an inspection. Five is best.');
+    el('p','The food hygiene score comes from an inspection. Five is best. Places marked “Veg & non-veg” also cook meat.');
     el('p','Choose where you’d eat with your own money. You can always choose Neither.');
     const nav=el('div','',card,'nav');
     button('← Back',nav,()=>render(index-1));
@@ -74,7 +80,7 @@ function render(index){
     meal(info,p);
     el('strong',p.name+' · ₹'+p.price+' · Hygiene '+p.hygiene+'/5',info);
     el('div',p.dish+' · '+p.walk+' min walk · '+p.stars+' ★',info);
-    el('div',p.kitchen,info);
+    kitchen(info,p);
   }
   el(id==='start'?'h2':'h1',q.prompt).id='prompt';
   if(pair)el('p',deck.cards[2*round-2].dish+' for one · Same portion at both places',card,'note');
@@ -103,7 +109,7 @@ function render(index){
       el('b','₹'+profile.price,info,'price');
       const score=el('span','Food hygiene ',info,'score');
       el('b',profile.hygiene+'/5 · '+study.hygiene[profile.hygiene],score);
-      el('span',profile.kitchen,box,'practice');
+      kitchen(box,profile);
     }
     c.onchange=()=>{
       if(field)field.value='';
