@@ -30,7 +30,7 @@ function finish(done=false){
   reset();answers.clear();exit.hidden=true;
   el('h1',done?'Thank you for trying the survey.':'Thanks for your time.');
   if(done){
-    el('p','We wanted to know whether changing a restaurant’s name affects where people would eat. We also varied prices, kitchen practices and hygiene ratings. A name alone cannot tell us who owns a restaurant or cooks there.');
+    el('p','We wanted to know whether changing a restaurant’s name affects where people would eat. We also varied prices, walking times, customer ratings, kitchen practices and hygiene ratings. A name alone cannot tell us who owns a restaurant or cooks there.');
     el('p','Time taken, including breaks: '+Math.round((Date.now()-started)/1000)+' seconds.');
   }
   el('p','Your answers have been cleared. Nothing was submitted.');
@@ -40,9 +40,9 @@ exit.onclick=()=>finish();
 window.addEventListener('pagehide',()=>{answers.clear();reset()});
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 function meal(parent,profile){
-  const photo=el('span','',parent,'meal view'+profile.photo);
+  const photo=el('span','',parent,'meal view'+profile.photo+' tile'+study.dishes.indexOf(profile.dish));
   photo.setAttribute('role','img');
-  photo.setAttribute('aria-label','Vegetarian thali with dal, rice, sabzi and rotis');
+  photo.setAttribute('aria-label',profile.dish);
 }
 function render(index){
   if(index===steps.length)return finish(true);
@@ -54,8 +54,8 @@ function render(index){
   if(pair)el('span','Choice '+round+' of 6',statusBar);
   if(id==='intro'){
     el('h1','Imagine you’re buying lunch for yourself.');
-    el('p','You’ll see six pairs of restaurants. Each serves the same vegetarian lunch of dal, rice, sabzi and two rotis. Both are a ten-minute walk away. Portions are the same, and customers rate the food equally highly.');
-    el('p','An independent inspector rates kitchen cleanliness from 1 to 5. Five is best.');
+    el('p','You’ll see six pairs of restaurants. The dish changes each time. Both places offer the same portion. Stars show customer ratings out of five.');
+    el('p','The separate food hygiene score comes from an inspection. Five is best.');
     el('p','Choose where you’d eat with your own money. You can always choose Neither.');
     const nav=el('div','',card,'nav');
     button('← Back',nav,()=>render(index-1));
@@ -73,10 +73,11 @@ function render(index){
     const info=el('div','',card,'scene');
     meal(info,p);
     el('strong',p.name+' · ₹'+p.price+' · Hygiene '+p.hygiene+'/5',info);
+    el('div',p.dish+' · '+p.walk+' min walk · '+p.stars+' ★',info);
     el('div',p.kitchen,info);
   }
   el(id==='start'?'h2':'h1',q.prompt).id='prompt';
-  if(pair)el('p','Dal, rice, sabzi and two rotis. Same portions and food ratings.',card,'note');
+  if(pair)el('p',deck.cards[2*round-2].dish+' for one · Same portion at both places',card,'note');
   if(id==='C1')el('p','Some questions ask about caste and religion. You can skip any of them.',card,'note');
   if(id==='A2')el('p','Count meals you ate there. Leave out takeaway and delivery.',card,'note');
   const many=q.kind==='many', prior=answers.get(id);
@@ -95,10 +96,13 @@ function render(index){
     if(profile){
       const info=el('div','',box,'info');
       el('strong',profile.name,info);
-      el('span','10 min walk',info,'walk');
-      el('span','Veg thali',info,'dish');
+      const stars=el('span',profile.stars+' ★',info,'stars');
+      stars.setAttribute('aria-label','Customer rating '+profile.stars+' out of 5');
+      el('span',profile.walk+' min walk',info,'walk');
+      el('span',profile.dish,info,'dish');
       el('b','₹'+profile.price,info,'price');
-      el('span','Hygiene '+profile.hygiene+'/5',info,'score');
+      const score=el('span','Food hygiene ',info,'score');
+      el('b',profile.hygiene+'/5 · '+study.hygiene[profile.hygiene],score);
       el('span',profile.kitchen,box,'practice');
     }
     c.onchange=()=>{
