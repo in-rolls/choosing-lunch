@@ -30,7 +30,7 @@ function finish(done=false){
   reset();answers.clear();exit.hidden=true;
   el('h1',done?'Thank you for trying the survey.':'Thanks for your time.');
   if(done){
-    el('p','We wanted to know whether changing a restaurant’s name affects where people would eat. We also varied prices, walking times, customer ratings, kitchen practices and hygiene ratings. A name alone cannot tell us who owns a restaurant or cooks there.');
+    el('p','We wanted to know whether changing a restaurant’s name affects where people would eat. We also varied prices, walking times, menus and hygiene ratings. A name alone cannot tell us who owns a restaurant or cooks there.');
     el('p','Time taken, including breaks: '+Math.round((Date.now()-started)/1000)+' seconds.');
   }
   el('p','Your answers have been cleared. Nothing was submitted.');
@@ -44,12 +44,6 @@ function meal(parent,profile){
   photo.setAttribute('role','img');
   photo.setAttribute('aria-label',profile.dish);
 }
-function kitchen(parent,profile){
-  const [menu,utensils]=profile.kitchen.split(' · ');
-  const line=el('div','',parent,'practice');
-  el('b',menu,line);
-  if(utensils)el('span',utensils,line);
-}
 function render(index){
   if(index===steps.length)return finish(true);
   reset();
@@ -60,7 +54,7 @@ function render(index){
   if(pair)el('span','Choice '+round+' of 6',statusBar);
   if(id==='intro'){
     el('h1','Imagine you’re buying lunch for yourself.');
-    el('p','You’ll see six pairs of restaurants. The dish changes each time. Both places offer the same portion. Stars show customer ratings out of five.');
+    el('p','You’ll see six pairs of restaurants. The dish changes each time. Both places have the same portion size and customer star rating.');
     el('p','The food hygiene score comes from an inspection. Five is best. Places marked “Veg & non-veg” also cook meat.');
     el('p','Choose where you’d eat with your own money. You can always choose Neither.');
     const nav=el('div','',card,'nav');
@@ -80,7 +74,7 @@ function render(index){
     meal(info,p);
     el('strong',p.name+' · ₹'+p.price+' · Hygiene '+p.hygiene+'/5',info);
     el('div',p.dish+' · '+p.walk+' min walk · '+p.stars+' ★',info);
-    kitchen(info,p);
+    el('b',p.kitchen,info,'practice');
   }
   el(id==='start'?'h2':'h1',q.prompt).id='prompt';
   if(pair)el('p',deck.cards[2*round-2].dish+' for one · Same portion at both places',card,'note');
@@ -109,7 +103,7 @@ function render(index){
       el('b','₹'+profile.price,info,'price');
       const score=el('span','Food hygiene ',info,'score');
       el('b',profile.hygiene+'/5 · '+study.hygiene[profile.hygiene],score);
-      kitchen(box,profile);
+      el('b',profile.kitchen,box,'practice');
     }
     c.onchange=()=>{
       if(field)field.value='';
