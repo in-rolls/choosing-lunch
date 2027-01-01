@@ -30,7 +30,7 @@ function finish(done=false){
   reset();answers.clear();exit.hidden=true;
   el('h1',done?'Thank you for trying the survey.':'Thanks for your time.');
   if(done){
-    el('p','We varied names, prices, kitchen practices and hygiene ratings. A name alone cannot tell us who owns a restaurant or cooks there.');
+    el('p','We wanted to know whether changing a restaurant’s name affects where people would eat. We also varied prices, kitchen practices and hygiene ratings. A name alone cannot tell us who owns a restaurant or cooks there.');
     el('p','Time taken, including breaks: '+Math.round((Date.now()-started)/1000)+' seconds.');
   }
   el('p','Your answers have been cleared. Nothing was submitted.');
@@ -62,8 +62,8 @@ function render(index){
     button('See the first pair →',nav,()=>render(index+1),'primary');return;
   }
   if(id==='start'){
-    el('h1','Choosing where to eat',card,'intro');
-    el('p','We’re studying how adults in India choose restaurants. We’ll show you fictional restaurants, then ask about diet, caste and religion.');
+    el('h1','Help us test restaurant ads',card,'intro');
+    el('p','Imagine picking a place nearby for lunch. The ads are fictional and you won’t place an order. Later we’ll ask about food habits and personal background.');
     el('p','Use sample answers. Nothing is saved or submitted. You can skip questions or stop at any time.',card,'scene');
   }
   const q=id==='start'?{kind:'one',prompt:'Would you like to take part?',options:['Yes','No']}:qs[pair?'B1':id];
@@ -76,29 +76,30 @@ function render(index){
     el('div',p.kitchen,info);
   }
   el(id==='start'?'h2':'h1',q.prompt).id='prompt';
-  if(pair)el('p','Dal, rice, sabzi and two rotis. Same portions and food ratings at both places.',card,'note');
+  if(pair)el('p','Dal, rice, sabzi and two rotis. Same portions and food ratings.',card,'note');
+  if(id==='C1')el('p','Some questions ask about caste and religion. You can skip any of them.',card,'note');
   if(id==='A2')el('p','Count meals you ate there. Leave out takeaway and delivery.',card,'note');
   const many=q.kind==='many', prior=answers.get(id);
   if(many)el('p','Select all that apply.',card,'note');
   const form=el('form');form.autocomplete='off';form.setAttribute('aria-labelledby','prompt');
-  const shared=pair&&deck.cards[2*round-2].photo===deck.cards[2*round-1].photo;
-  if(shared)meal(form,deck.cards[2*round-2]);
   const grid=pair?el('div','',form,'comparison'):null;
   const list=el('div','',form,'list'),controls=[];
   let field,other;
   function choice(code,label,parent,profile){
     const box=el('label','',parent,profile?'place':'choice');
-    if(profile&&!shared)meal(box,profile);
+    if(profile)meal(box,profile);
     const top=profile?el('div','',box,'pick'):box;
     const c=el('input','',top);c.type=many?'checkbox':'radio';c.name='choice';c.value=code;
     c.checked=prior?.codes.includes(code)||false;controls.push(c);
-    el('span',label,top);
+    el('span',profile?'Pick '+label.slice(-1):label,top);
     if(profile){
-      el('strong',profile.name,box);
-      el('span','Veg thali · ₹'+profile.price,box,'price');
-      el('span','10 min walk',box,'walk');
+      const info=el('div','',box,'info');
+      el('strong',profile.name,info);
+      el('span','10 min walk',info,'walk');
+      el('span','Veg thali',info,'dish');
+      el('b','₹'+profile.price,info,'price');
+      el('span','Hygiene '+profile.hygiene+'/5',info,'score');
       el('span',profile.kitchen,box,'practice');
-      el('span','Hygiene  '+profile.hygiene+'/5',box,'score');
     }
     c.onchange=()=>{
       if(field)field.value='';
@@ -154,4 +155,4 @@ function render(index){
   el('button',id==='E2'?'Finish':'Continue →',nav,'primary').type='submit';
   form.onsubmit=e=>{e.preventDefault();move(false)};
 }
-render(0);
+render(location.hash==='#ads'?steps.indexOf('B1'):0);

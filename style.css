@@ -44,33 +44,34 @@ body{background:#f8f5ed}
 .view2{background-position-x:49.95%}.view3{background-position-x:96.48%}
 .scene .meal{width:154px;float:left;margin-right:14px;border-radius:8px}
 .scene{display:flow-root}
-.place{cursor:pointer;display:grid;grid-template-rows:auto auto auto auto auto 1fr auto;align-items:start;align-self:stretch;background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 3px 8px #4d32130c;position:relative}
-.place:has(:checked){border-color:var(--teal);box-shadow:0 0 0 2px var(--teal);background:#f2fbf6}
-.place>*:not(.meal,.pick){margin-inline:14px}
-.place .pick{display:flex;align-items:center;gap:6px;position:absolute;top:8px;left:8px;border-radius:30px;padding:6px 10px;background:#fffef7f5;font-size:13px;font-weight:650}
-.place strong{font:bold 23px/1.15 Georgia,serif;min-height:55px;overflow-wrap:anywhere;margin-top:12px}
-.place .price{font-size:17px;font-weight:750;color:#215b35}
-.price:before{content:'◉';margin-right:5px}
-.walk{font-size:14px;color:var(--muted);margin-bottom:10px}
-.place .practice{font-size:15px;border-top:1px solid var(--line);padding:10px 0;align-self:stretch}
-.place .score{font-size:14px;font-weight:650;padding:0 0 12px}
-.place .score:before{content:'★';color:#ac610b;margin-right:5px}
-.place:focus-within{outline:2px solid var(--teal)}
-article:has(.comparison) h1{margin:0 0 6px}
-article:has(.comparison) .note{margin:0}
+.comparison{grid-template-columns:1fr;gap:12px}
+.place{display:grid;grid-template-columns:35% 1fr;grid-template-rows:1fr auto;border-radius:17px;overflow:hidden;background:#fff;box-shadow:0 2px 10px #53391912;border:1px solid var(--line);position:relative}
+.place .meal{aspect-ratio:auto;align-self:stretch;background-size:337.58% auto;background-position-y:82%;background-color:#f4ede4}
+.info{display:grid;grid-template-columns:1fr auto;align-items:center;padding:13px 15px;gap:3px 5px}
+.info strong,.walk{grid-column:1/-1}
+.info strong{font:700 clamp(17px,3.7vw,23px)/1.16 Arial,sans-serif;letter-spacing:-.5px}
+.walk,.score{font-size:13px;color:var(--muted)}
+.score{grid-column:1/-1}
+.price{font-size:19px;letter-spacing:-.6px}
+.dish{font-size:15px;font-weight:600}
+.dish:before{content:"";display:inline-block;margin-right:6px;background:radial-gradient(circle,#14723a 44%,transparent 46%);border:1px solid #14723a;width:12px;height:12px;vertical-align:-1px}
+.practice{grid-column:1/-1;border-top:1px solid #ede9e0;padding:9px 12px;font-size:14px;line-height:1.35;background:#fffbf4}
+.pick{position:absolute;bottom:auto;top:9px;left:9px;display:flex;align-items:center;gap:6px;background:white;border-radius:20px;padding:6px 11px;font-size:13px;font-weight:650;box-shadow:0 2px 5px #341c0d20}
+.pick input{width:16px;height:16px}
+.place:has(:checked){box-shadow:0 0 0 2px var(--teal)}
+.place:has(:checked) .pick{background:var(--teal);color:white}
+article:has(.comparison){padding:0;border:0;box-shadow:none;background:none}
+article:has(.comparison) h1{margin:0;font-weight:bold}
+article:has(.comparison) .note{margin:5px 0}
+article:has(.comparison) .nav{margin-top:12px;padding-top:12px}
+article:has(.comparison) .aux{margin-top:8px}
 @media(max-width:580px){
-article:has(.comparison){padding:15px 10px}
-.place>*:not(.meal,.pick){margin-inline:8px}
-.place strong{font-size:18px;min-height:44px;margin-top:8px}
-.place .pick{font-size:12px;gap:4px;padding:4px 6px;top:5px;left:5px}
-.place .practice,.place .score,.place .price{font-size:14px}
-.place .pick input{width:16px;height:16px}
-.comparison{gap:8px}
-.scene .meal{float:none;width:100%;max-height:135px;margin-bottom:8px}
+.info{padding:11px 10px}
+.place{grid-template-columns:39% 1fr}
+.place .meal{background-size:375% auto;background-position-y:96%}
+.place .view1{background-position-x:5.4%}
+.place .view3{background-position-x:94.6%}
+.pick{top:7px;left:7px;padding:4px 9px}
+.scene .meal{float:none;width:100%;margin-bottom:8px}
 }
-
-form>.meal{aspect-ratio:3.6;margin:14px 0 0;border-radius:12px;background-position-y:47%}
-form:has(>.meal) .place .pick{position:static;width:fit-content;margin:5px 0 0 4px}
-form:has(>.meal) .place{grid-template-rows:auto auto auto auto 1fr auto}
-.place .practice{min-height:72px}
-@media(max-width:580px){.place .practice{min-height:104px}}
+@media(max-width:355px){.info{padding:8px}.dish,.price{font-size:14px}.place .meal{background-size:420% auto}}
