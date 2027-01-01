@@ -42,7 +42,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 function render(index){
   if(index===steps.length)return finish(true);
   reset();
-  const id=steps[index],pair=id.startsWith('B'), round=Number(id.slice(1));
+  const id=steps[index],pair=/^B[1-6]$/.test(id), round=Number(id.slice(1));
   card.dataset.id=id;
   const section=id==='intro'?'B':id[0];
   el('span',study.sections[section]||'Questionnaire preview',statusBar);
@@ -62,6 +62,13 @@ function render(index){
     el('p','Use sample answers. Nothing is saved or submitted. You can skip questions or stop at any time.',card,'scene');
   }
   const q=id==='start'?{kind:'one',prompt:'Would you like to take part?',options:['Yes','No']}:qs[pair?'B1':id];
+  if(id==='B7'||id==='B8'){
+    const p=deck.cards[deck.rating_row-1];
+    el('span','One more look · '+(id==='B7'?'1':'2')+' of 2',statusBar);
+    const info=el('div','',card,'scene');
+    el('strong',p.name+' · ₹'+p.price+' · Hygiene '+p.hygiene+'/5',info);
+    el('div',p.kitchen,info);
+  }
   el(id==='start'?'h2':'h1',q.prompt).id='prompt';
   if(pair)el('p','Same vegetarian lunch, portions, food ratings and walk. Hygiene is rated out of 5.',card,'note');
   if(id==='A2')el('p','Count meals you ate there. Leave out takeaway and delivery.',card,'note');
