@@ -39,6 +39,11 @@ function finish(done=false){
 exit.onclick=()=>finish();
 window.addEventListener('pagehide',()=>{answers.clear();reset()});
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+function meal(parent,profile){
+  const photo=el('span','',parent,'meal view'+profile.photo);
+  photo.setAttribute('role','img');
+  photo.setAttribute('aria-label','Vegetarian thali with dal, rice, sabzi and rotis');
+}
 function render(index){
   if(index===steps.length)return finish(true);
   reset();
@@ -49,7 +54,7 @@ function render(index){
   if(pair)el('span','Choice '+round+' of 6',statusBar);
   if(id==='intro'){
     el('h1','Imagine you’re buying lunch for yourself.');
-    el('p','You’ll see six pairs of restaurants. Each serves the same vegetarian lunch of dal, rice and vegetables. Both are a ten-minute walk away. Portions are the same, and customers rate the food equally highly.');
+    el('p','You’ll see six pairs of restaurants. Each serves the same vegetarian lunch of dal, rice, sabzi and two rotis. Both are a ten-minute walk away. Portions are the same, and customers rate the food equally highly.');
     el('p','An independent inspector rates kitchen cleanliness from 1 to 5. Five is best.');
     el('p','Choose where you’d eat with your own money. You can always choose Neither.');
     const nav=el('div','',card,'nav');
@@ -66,29 +71,34 @@ function render(index){
     const p=deck.cards[deck.rating_row-1];
     el('span','One more look · '+(id==='B7'?'1':'2')+' of 2',statusBar);
     const info=el('div','',card,'scene');
+    meal(info,p);
     el('strong',p.name+' · ₹'+p.price+' · Hygiene '+p.hygiene+'/5',info);
     el('div',p.kitchen,info);
   }
   el(id==='start'?'h2':'h1',q.prompt).id='prompt';
-  if(pair)el('p','Same vegetarian lunch, portions, food ratings and walk. Hygiene is rated out of 5.',card,'note');
+  if(pair)el('p','Dal, rice, sabzi and two rotis. Same portions and food ratings at both places.',card,'note');
   if(id==='A2')el('p','Count meals you ate there. Leave out takeaway and delivery.',card,'note');
   const many=q.kind==='many', prior=answers.get(id);
   if(many)el('p','Select all that apply.',card,'note');
   const form=el('form');form.autocomplete='off';form.setAttribute('aria-labelledby','prompt');
+  const shared=pair&&deck.cards[2*round-2].photo===deck.cards[2*round-1].photo;
+  if(shared)meal(form,deck.cards[2*round-2]);
   const grid=pair?el('div','',form,'comparison'):null;
   const list=el('div','',form,'list'),controls=[];
   let field,other;
   function choice(code,label,parent,profile){
     const box=el('label','',parent,profile?'place':'choice');
+    if(profile&&!shared)meal(box,profile);
     const top=profile?el('div','',box,'pick'):box;
     const c=el('input','',top);c.type=many?'checkbox':'radio';c.name='choice';c.value=code;
     c.checked=prior?.codes.includes(code)||false;controls.push(c);
     el('span',label,top);
     if(profile){
       el('strong',profile.name,box);
-      el('span','₹'+profile.price,box,'price');
+      el('span','Veg thali · ₹'+profile.price,box,'price');
+      el('span','10 min walk',box,'walk');
       el('span',profile.kitchen,box,'practice');
-      el('span','Hygiene '+profile.hygiene+'/5',box,'score');
+      el('span','Hygiene  '+profile.hygiene+'/5',box,'score');
     }
     c.onchange=()=>{
       if(field)field.value='';

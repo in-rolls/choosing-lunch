@@ -37,14 +37,40 @@ h2{font-size:19px;margin:25px 0 10px}
 
 article:focus-visible{outline:none}
 button:disabled{opacity:.5;cursor:wait}
-.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
-.place{cursor:pointer;display:grid;grid-template-rows:auto auto auto 1fr auto;align-items:start;background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+:root{--teal:#15523b;--paper:#fffefa;--ink:#222e24;--muted:#586258;--line:#e4ddd1}
+body{background:#f8f5ed}
+.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:14px 0}
+.meal{display:block;aspect-ratio:455/262;background:url(thali.png) 3.42% 62.5%/337.58% auto no-repeat}
+.view2{background-position-x:49.95%}.view3{background-position-x:96.48%}
+.scene .meal{width:154px;float:left;margin-right:14px;border-radius:8px}
+.scene{display:flow-root}
+.place{cursor:pointer;display:grid;grid-template-rows:auto auto auto auto auto 1fr auto;align-items:start;align-self:stretch;background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 3px 8px #4d32130c;position:relative}
 .place:has(:checked){border-color:var(--teal);box-shadow:0 0 0 2px var(--teal);background:#f2fbf6}
-.place>*{padding:7px 13px}
-.place .pick{display:flex;align-items:center;gap:7px;background:#e7f0e9;font-size:14px;font-weight:650}
-.place strong{font: bold 21px/1.2 Georgia,serif;min-height:64px;overflow-wrap:anywhere}
-.place .price{font-size:23px;font-weight:600;padding-top:0}
-.place .practice{font-size:16px;border-block:1px solid var(--line);align-self:stretch}
-.place .score{font-size:15px;font-weight:600}
+.place>*:not(.meal,.pick){margin-inline:14px}
+.place .pick{display:flex;align-items:center;gap:6px;position:absolute;top:8px;left:8px;border-radius:30px;padding:6px 10px;background:#fffef7f5;font-size:13px;font-weight:650}
+.place strong{font:bold 23px/1.15 Georgia,serif;min-height:55px;overflow-wrap:anywhere;margin-top:12px}
+.place .price{font-size:17px;font-weight:750;color:#215b35}
+.price:before{content:'◉';margin-right:5px}
+.walk{font-size:14px;color:var(--muted);margin-bottom:10px}
+.place .practice{font-size:15px;border-top:1px solid var(--line);padding:10px 0;align-self:stretch}
+.place .score{font-size:14px;font-weight:650;padding:0 0 12px}
+.place .score:before{content:'★';color:#ac610b;margin-right:5px}
 .place:focus-within{outline:2px solid var(--teal)}
-@media(max-width:480px){.place>*{padding:8px}.place strong{font-size:18px;min-height:62px}.place .pick{font-size:13px;gap:4px}.place .practice,.place .score{font-size:14px}.place .pick input{width:16px;height:16px}.comparison{gap:8px}}
+article:has(.comparison) h1{margin:0 0 6px}
+article:has(.comparison) .note{margin:0}
+@media(max-width:580px){
+article:has(.comparison){padding:15px 10px}
+.place>*:not(.meal,.pick){margin-inline:8px}
+.place strong{font-size:18px;min-height:44px;margin-top:8px}
+.place .pick{font-size:12px;gap:4px;padding:4px 6px;top:5px;left:5px}
+.place .practice,.place .score,.place .price{font-size:14px}
+.place .pick input{width:16px;height:16px}
+.comparison{gap:8px}
+.scene .meal{float:none;width:100%;max-height:135px;margin-bottom:8px}
+}
+
+form>.meal{aspect-ratio:3.6;margin:14px 0 0;border-radius:12px;background-position-y:47%}
+form:has(>.meal) .place .pick{position:static;width:fit-content;margin:5px 0 0 4px}
+form:has(>.meal) .place{grid-template-rows:auto auto auto auto 1fr auto}
+.place .practice{min-height:72px}
+@media(max-width:580px){.place .practice{min-height:104px}}
